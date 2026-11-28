@@ -623,14 +623,7 @@ function initTradeForm() {
   }
 
   // 监听策略和资产选择变化
-  strategySelect.addEventListener('change', () => {
-    window.updateActionOptions();
-    // 网格策略显示步长输入框，再平衡策略隐藏
-    const stepGroup = document.getElementById('trade-step-group');
-    if (stepGroup) {
-      stepGroup.style.display = strategySelect.value === 'grid' ? 'block' : 'none';
-    }
-  });
+  strategySelect.addEventListener('change', window.updateActionOptions);
   assetSelect.addEventListener('change', window.updateActionOptions);
 
   // 初始化时调用一次，确保交易类型选项正确
@@ -645,8 +638,6 @@ function initTradeForm() {
     const action = document.getElementById('trade-action').value;
     const shares = parseFloat(document.getElementById('trade-shares').value);
     const price = parseFloat(document.getElementById('trade-price').value);
-    const stepInput = document.getElementById('trade-step').value;
-    const step = stepInput ? parseFloat(stepInput) : null;
 
     // 前端防御性校验：验证 action 与持仓状态一致性
     const pool = strategy === 'rebalance' ? 'real' : 'grid';
@@ -685,7 +676,6 @@ function initTradeForm() {
       price: price,
       shares: shares,
       amount: shares * price,
-      step: step,
       position_value: null,
       position_shares: null
     };
@@ -772,6 +762,7 @@ function tradeHistoryTable(trades, scopeLabel, isBacktest = true) {
       .join('');
   } else {
     // 真实交易记录 - 交易类型（与录入表单一致：建仓/加仓/减仓/止盈）
+    const showStep = scopeLabel === '网格';  // 只有网格组合显示步长列
     rows = sortedTrades
       .map((t) => {
         const action = ACTION_LABELS[t.action] || t.action || '';
@@ -785,11 +776,14 @@ function tradeHistoryTable(trades, scopeLabel, isBacktest = true) {
              <td class="num">${Number(t.price).toFixed(4)}</td>`
           : `<td class="num">${money(t.amount, 2)}</td>
              <td class="num muted">—</td>`;
-        // 步长：网格策略的建仓操作才显示
-        let stepCell = '<td class="num muted">—</td>';
-        if (t.strategy === 'grid' && t.action === 'open' && t.step !== null && t.step !== undefined) {
-          const stepPct = (t.step / t.price * 100).toFixed(2);
-          stepCell = `<td class="num">${Number(t.step).toFixed(4)}<br><span class="muted" style="font-size:0.85em">(${stepPct}%)</span></td>`;
+        // 步长：只有网格策略的建仓操作才显示
+        let stepCell = '';
+        if (showStep) {
+          stepCell = '<td class="num muted">—</td>';
+          if (t.action === 'open' && t.step !== null && t.step !== undefined) {
+            const stepPct = (t.step / t.price * 100).toFixed(2);
+            stepCell = `<td class="num">${Number(t.step).toFixed(4)}<br><span class="muted" style="font-size:0.85em">(${stepPct}%)</span></td>`;
+          }
         }
         return `
           <tr>
@@ -826,6 +820,8 @@ function tradeHistoryTable(trades, scopeLabel, isBacktest = true) {
         共 ${sortedTrades.length} 笔${scopeLabel}交易记录
       </p>`;
   } else {
+    // 根据scopeLabel决定是否显示步长列
+    const stepHeader = scopeLabel === '网格' ? '<th class="num">步长</th>' : '';
     return `
       <table>
         <thead>
@@ -835,7 +831,7 @@ function tradeHistoryTable(trades, scopeLabel, isBacktest = true) {
             <th>交易类型</th>
             <th class="num">数量</th>
             <th class="num">价格</th>
-            <th class="num">步长</th>
+            ${stepHeader}
           </tr>
         </thead>
         <tbody>${rows}</tbody>
