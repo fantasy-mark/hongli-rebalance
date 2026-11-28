@@ -113,6 +113,7 @@ class TradeAPIHandler(http.server.SimpleHTTPRequestHandler):
         code = payload["asset_code"]
         shares = Decimal(str(payload["shares"]))
         price = Decimal(str(payload["price"]))
+        step = Decimal(str(payload["step"])) if payload.get("step") else None
 
         return Trade(
             id=TradeId.build(on_date, action.side, _next_sequence(on_date, action.side)),
@@ -124,6 +125,7 @@ class TradeAPIHandler(http.server.SimpleHTTPRequestHandler):
             price=price,
             amount=shares * price,
             action=action.value,
+            step=step,
             note=payload.get("note", ""),
         )
 

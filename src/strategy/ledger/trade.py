@@ -167,6 +167,7 @@ class Trade:
     amount: Decimal = Decimal("0")
     fee: Decimal = Decimal("0")
     action: Optional[str] = None   # 交易类型：open/add/reduce/take_profit
+    step: Optional[Decimal] = None  # 步长（网格策略专用）
     note: str = ""
     recorded_at: Optional[datetime] = None
 
@@ -252,6 +253,8 @@ class Trade:
         }
         if self.action:
             data['action'] = self.action
+        if self.step is not None:
+            data['step'] = float(self.step)
         if self.side.is_security:
             data.update({
                 'code': self.asset_code,
@@ -279,6 +282,7 @@ class Trade:
             amount=Decimal(str(data.get('amount', 0))),
             fee=Decimal(str(data.get('fee', 0))),
             action=data.get('action'),
+            step=Decimal(str(data['step'])) if data.get('step') is not None else None,
             note=data.get('note', ''),
             recorded_at=(datetime.fromisoformat(data['recorded_at'])
                          if data.get('recorded_at') else None),
