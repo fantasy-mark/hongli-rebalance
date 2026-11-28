@@ -1,54 +1,54 @@
 {
-  "generated_at": "2026-11-23T18:18:31",
+  "generated_at": "2026-11-28T23:54:49",
   "window": {
     "start": "2020-11-05",
-    "end": "2026-11-23"
+    "end": "2026-11-27"
   },
   "combined": {
     "key": "combined",
     "label": "组合合计",
     "initial_capital": 400000.0,
-    "total_value": 554327.7278134858,
+    "total_value": 562676.4278134858,
     "cash": 128120.92781348582,
-    "market_value": 426206.8,
-    "total_return": 0.3861648143561393,
-    "annualized_return": 0.055476493681964945,
-    "max_drawdown": -0.09735106448312009,
-    "sharpe_ratio": 0.40819901097511463,
-    "volatility": 0.06241194367694852,
+    "market_value": 434555.5,
+    "total_return": 0.4070417678350185,
+    "annualized_return": 0.057980565404072815,
+    "max_drawdown": -0.10233669994043086,
+    "sharpe_ratio": 0.44089869313812224,
+    "volatility": 0.06346257278496224,
     "trade_count": 95,
     "positions": [
       {
         "code": "159937",
         "name": "黄金ETF",
         "shares": 14700.0,
-        "price": 7.36,
-        "market_value": 108192.0,
-        "weight": 0.195176958631958
+        "price": 7.425,
+        "market_value": 109147.5,
+        "weight": 0.1939791585443488
       },
       {
         "code": "511380",
         "name": "可转债ETF",
         "shares": 12100.0,
-        "price": 11.908,
-        "market_value": 144086.8,
-        "weight": 0.2599307102467022
+        "price": 12.18,
+        "market_value": 147378.0,
+        "weight": 0.261923181272581
       },
       {
         "code": "513300",
         "name": "纳斯达克ETF",
         "shares": 34800.0,
-        "price": 2.485,
-        "market_value": 86478.0,
-        "weight": 0.15600518549037326
+        "price": 2.6,
+        "market_value": 90480.0,
+        "weight": 0.16080289759355623
       },
       {
         "code": "515180",
         "name": "红利ETF",
         "shares": 50000.0,
-        "price": 1.749,
-        "market_value": 87450.0,
-        "weight": 0.15775866082857076
+        "price": 1.751,
+        "market_value": 87550.0,
+        "weight": 0.1555956419575138
       }
     ]
   },
@@ -56,47 +56,47 @@
     "key": "rebalance",
     "label": "再平衡组合",
     "initial_capital": 200000.0,
-    "total_value": 353598.6333,
+    "total_value": 360527.1333,
     "cash": 1304.6333,
-    "market_value": 352294.0,
-    "total_return": 0.7688749334077731,
-    "annualized_return": 0.09889401026886246,
-    "max_drawdown": -0.13854440768961185,
-    "sharpe_ratio": 0.655965847560122,
-    "volatility": 0.10502682498656767,
+    "market_value": 359222.5,
+    "total_return": 0.8035347109689546,
+    "annualized_return": 0.10223118876675641,
+    "max_drawdown": -0.1463993959576196,
+    "sharpe_ratio": 0.6817896822912346,
+    "volatility": 0.10594350522292298,
     "trade_count": 67,
     "positions": [
       {
         "code": "159937",
         "name": "黄金ETF",
         "shares": 12100.0,
-        "price": 7.36,
-        "market_value": 89056.0,
-        "weight": 0.25185617706967534
+        "price": 7.425,
+        "market_value": 89842.5,
+        "weight": 0.24919761011507757
       },
       {
         "code": "511380",
         "name": "可转债ETF",
         "shares": 7500.0,
-        "price": 11.908,
-        "market_value": 89310.0,
-        "weight": 0.2525745056379436
+        "price": 12.18,
+        "market_value": 91350.0,
+        "weight": 0.2533789874949198
       },
       {
         "code": "513300",
         "name": "纳斯达克ETF",
         "shares": 34800.0,
-        "price": 2.485,
-        "market_value": 86478.0,
-        "weight": 0.2445654249082755
+        "price": 2.6,
+        "market_value": 90480.0,
+        "weight": 0.2509658542806825
       },
       {
         "code": "515180",
         "name": "红利ETF",
         "shares": 50000.0,
-        "price": 1.749,
-        "market_value": 87450.0,
-        "weight": 0.2473143043112548
+        "price": 1.751,
+        "market_value": 87550.0,
+        "weight": 0.24283886540974528
       }
     ]
   },
@@ -104,31 +104,31 @@
     "key": "grid",
     "label": "网格组合",
     "initial_capital": 200000.0,
-    "total_value": 200729.09451348582,
+    "total_value": 202149.2945134858,
     "cash": 126816.29451348582,
-    "market_value": 73912.8,
-    "total_return": 0.0036454725674290567,
-    "annualized_return": 0.0006018504590081797,
+    "market_value": 75333.0,
+    "total_return": 0.010746472567429057,
+    "annualized_return": 0.001765772346559391,
     "max_drawdown": -0.019970436611602135,
-    "sharpe_ratio": -4.2437495426720515,
-    "volatility": 0.006927399754718194,
+    "sharpe_ratio": -2.854521349461879,
+    "volatility": 0.009891054995529528,
     "trade_count": 28,
     "positions": [
       {
         "code": "159937",
         "name": "黄金ETF",
         "shares": 2600.0,
-        "price": 7.36,
-        "market_value": 19136.0,
-        "weight": 0.09533246810274613
+        "price": 7.425,
+        "market_value": 19305.0,
+        "weight": 0.09549872556548607
       },
       {
         "code": "511380",
         "name": "可转债ETF",
         "shares": 4600.0,
-        "price": 11.908,
-        "market_value": 54776.8,
-        "weight": 0.2728891899441108
+        "price": 12.18,
+        "market_value": 56028.0,
+        "weight": 0.2771614916334138
       }
     ],
     "buy_count": 19,
@@ -326,16 +326,16 @@
     }
   },
   "latest_prices": {
-    "515180": 1.738,
-    "159937": 7.155,
-    "511380": 11.685,
-    "513300": 2.48
+    "515180": 1.751,
+    "159937": 7.425,
+    "511380": 12.18,
+    "513300": 2.6
   },
   "latest_price_dates": {
-    "515180": "2026-11-25",
-    "159937": "2026-11-25",
-    "511380": "2026-11-25",
-    "513300": "2026-11-25"
+    "515180": "2026-11-27",
+    "159937": "2026-11-27",
+    "511380": "2026-11-27",
+    "513300": "2026-11-27"
   },
   "asset_names": {
     "515180": "红利ETF",

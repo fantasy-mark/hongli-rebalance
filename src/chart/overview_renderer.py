@@ -6,7 +6,7 @@
 版式对齐 master 分支 `chart_renderer.py`:
 - 上 panel: 各资产买入持有收益（虚线） + 3pp 再平衡（黑粗线） + 网格 ROI（绿线），
             收益 % 对数刻度，右端贪心避让标签
-- 下 panel: 各资产网格资金占用堆叠面积 + 网格累计收益虚线
+- 下 panel: 各资产网格资金占用堆叠面积
 
 只依赖 matplotlib，不做任何取数或业务计算。
 """
@@ -283,15 +283,6 @@ class StrategyOverviewRenderer:
                 alpha=0.95, edgecolor="white", linewidth=0.8,
             )
 
-        # 网格累计收益（虚线，与占用同轴）
-        profit = overview.curve(CurveRole.GRID_PROFIT)
-        if profit is not None:
-            ax.plot(
-                profit.dates, [float(v) for v in profit.values],
-                color=PROFIT_COLOR, lw=2.0, ls="--", alpha=0.95,
-                label="网格累计收益 (¥)",
-            )
-
         ax.set_facecolor("#FAFAFA")
 
         totals = overview.total_occupation_series
@@ -305,7 +296,7 @@ class StrategyOverviewRenderer:
                 fontweight="bold", va="bottom",
             )
 
-        ax.set_ylabel("资金占用 / 累计收益 (¥)", fontsize=10,
+        ax.set_ylabel("资金占用 (¥)", fontsize=10,
                       color=OCCUPATION_LABEL_COLOR)
         ax.tick_params(axis="y", labelcolor=OCCUPATION_LABEL_COLOR)
         ax.set_xlabel("日期", fontsize=11)
@@ -313,12 +304,10 @@ class StrategyOverviewRenderer:
         ax.grid(True, which="minor", color="#AAAAAA", alpha=0.30, ls=":", lw=0.6)
         ax.set_axisbelow(True)
 
-        # y 轴上限：占用峰值与累计收益较大者 × 1.2
+        # y 轴上限：占用峰值 × 1.2
         tops = [float(overview.peak_occupation)]
         if totals:
             tops.append(max(float(t) for t in totals))
-        if profit is not None and profit.values:
-            tops.append(max(float(v) for v in profit.values))
         ax.set_ylim(0, max(max(tops) * 1.2, 1.0))
 
         leg = ax.legend(loc="upper left", frameon=True, framealpha=0.92,
