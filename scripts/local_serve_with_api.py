@@ -47,6 +47,8 @@ from src.strategy.ledger.trade import (  # noqa: E402
 )
 from src.strategy.ledger.capital import DEFAULT_INITIAL_CAPITALS  # noqa: E402
 from src.strategy.ledger.store import JsonFileTradeLedgerRepository  # noqa: E402
+from src.data.service import PriceQueryService  # noqa: E402
+from src.data.indicators import PriceCalculator  # noqa: E402
 
 PORT = 8000
 LEDGER_DIR = "data"
@@ -113,7 +115,11 @@ class TradeAPIHandler(http.server.SimpleHTTPRequestHandler):
         code = payload["asset_code"]
         shares = Decimal(str(payload["shares"]))
         price = Decimal(str(payload["price"]))
-        step = Decimal(str(payload["step"])) if payload.get("step") else None
+        
+        # 网格策略建仓时自动计算步长（2ATR）
+        step = None
+        if strategy == "grid" and action == TradeAction.OPEN:
+            step = _calculate_grid_step(code, on_date)
 
         return Trade(
             id=TradeId.build(on_date, action.side, _next_sequence(on_date, action.side)),
@@ -138,6 +144,50 @@ def _next_sequence(on_date: date, side: TradeSide) -> int:
     ledger = JsonFileTradeLedgerRepository(LEDGER_DIR).load()
     same_day = [t for t in ledger.trades if t.on_date == on_date and t.side is side]
     return len(same_day) + 1
+
+
+def _calculate_grid_step(asset_code: str, on_date: date) -> Decimal | None:
+    """
+    计算网格交易的步长（建仓日的2ATR）
+    
+    Args:
+        asset_code: 资产代码
+        on_date: 建仓日期
+    
+    Returns:
+        步长值（2ATR），计算失败时返回 None
+    """
+    try:
+        service = PriceQueryService()
+        # 获取截止到建仓日的价格数据（需要足够长的历史以计算ATR）
+        prices_df = service.get_adjusted_prices(
+            asset_code, 
+            start_date=None,
+            end_date=on_date.isoformat()
+        )
+        
+        if prices_df.empty:
+            return None
+        
+        # 将DataFrame转换为AdjustedPriceSeries
+        from src.data.models import AssetCode, AdjustedPriceSeries
+        asset_code_obj = AssetCode.from_string(asset_code)
+        series = AdjustedPriceSeries.from_dataframe(asset_code_obj, prices_df)
+        
+        # 计算ATR（周期120）
+        atr_period = 120
+        atr = PriceCalculator.calculate_atr(series, period=atr_period, index=-1)
+        
+        if atr <= 0:
+            return None
+        
+        # 步长 = 2ATR
+        step = atr * Decimal("2")
+        return step
+        
+    except Exception as e:
+        print(f"警告: 计算网格步长失败: {e}")
+        return None
 
 
 def refresh_prices():
