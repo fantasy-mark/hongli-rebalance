@@ -565,8 +565,7 @@ function gridTakeProfitCell(code, gridMeta) {
     return '<td class="num muted">—</td>';
   }
   const takeProfit = meta.openPrice + meta.step;
-  const pctOfPrice = (meta.step / meta.openPrice * 100).toFixed(2);
-  return `<td class="num">${Number(takeProfit).toFixed(4)}<br><span class="muted" style="font-size:0.85em">(建仓 ${Number(meta.openPrice).toFixed(4)} + 步长 ${pctOfPrice}%)</span></td>`;
+  return `<td class="num">${Number(takeProfit).toFixed(4)}</td>`;
 }
 
 /* 网格各资产的建仓价与步长（取该资产的首笔建仓） */
