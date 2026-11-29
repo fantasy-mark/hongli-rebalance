@@ -190,7 +190,7 @@ const gridExpected = app.LedgerStats.computePoolStats(
 check('网格持仓市值与账本一致',
   grid['持仓市值'] === money0(gridExpected.market_value),
   `${grid['持仓市值']} (期望 ${money0(gridExpected.market_value)})`);
-check('网格持仓收益率 = 市值 / 持仓成本',
+check('网格持仓收益率 = 市值 / 持仓成本 − 1',
   grid['持仓收益率'] === pct0(gridExpected.position_return),
   `${grid['持仓收益率']} (期望 ${pct0(gridExpected.position_return)})`);
 check('网格累计盈利 = 已止盈盈利累计',

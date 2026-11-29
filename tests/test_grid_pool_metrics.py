@@ -2,7 +2,7 @@
 网格组合专用指标测试
 
 网格卡片展示的是网格策略真正关心的两项，与再平衡完全独立：
-- 持仓收益率 = 当前总持仓市值 / 当前总持仓成本（浮动盈亏）
+- 持仓收益率 = 当前总持仓市值 / 当前总持仓成本 − 1（浮动盈亏率）
 - 累计盈利   = 已止盈资产盈利累计（已落袋的部分）
 """
 
@@ -36,7 +36,7 @@ def make_trade(trade_id, on_date, side, code, shares, price,
 
 
 class TestPositionReturn(unittest.TestCase):
-    """持仓收益率 = 持仓市值 / 持仓成本"""
+    """持仓收益率 = 持仓市值 / 持仓成本 − 1"""
 
     def test_position_return_formula(self):
         """市值 / 成本 的比率"""
@@ -49,10 +49,10 @@ class TestPositionReturn(unittest.TestCase):
         stats = compute_pool_stats(
             CashFlowType.GRID, trades, prices, Decimal("200000"))
 
-        # 成本 10000，市值 12000 -> 120%
+        # 成本 10000，市值 12000 -> 收益率 = 12000/10000 − 1 = +20%
         self.assertEqual(stats.position_cost, Decimal("10000"))
         self.assertEqual(stats.market_value, Decimal("12000"))
-        self.assertAlmostEqual(float(stats.position_return), 1.2, places=10)
+        self.assertAlmostEqual(float(stats.position_return), 0.2, places=10)
 
     def test_position_return_uses_current_holdings_only(self):
         """卖出部分不计入持仓成本（成本按均价比例释放）"""
@@ -71,7 +71,7 @@ class TestPositionReturn(unittest.TestCase):
         self.assertEqual(stats.position_cost, Decimal("5000"))
         # 剩 500 份 × 12 = 6000
         self.assertEqual(stats.market_value, Decimal("6000"))
-        self.assertAlmostEqual(float(stats.position_return), 1.2, places=10)
+        self.assertAlmostEqual(float(stats.position_return), 0.2, places=10)
 
     def test_position_return_zero_when_no_position(self):
         """无持仓时收益率为 0（不报错）"""
@@ -118,8 +118,8 @@ class TestRealizedProfit(unittest.TestCase):
         # 减仓不计入已止盈盈利
         self.assertEqual(stats.realized_profit, Decimal("0"))
         # 但浮动盈亏体现在持仓收益率里
-        # 剩 500 份，成本 5000，市值 6000 -> 120%
-        self.assertAlmostEqual(float(stats.position_return), 1.2, places=10)
+        # 剩 500 份，成本 5000，市值 6000 -> 6000/5000 − 1 = +20%
+        self.assertAlmostEqual(float(stats.position_return), 0.2, places=10)
 
     def test_multiple_take_profits_accumulate(self):
         """多轮止盈的盈利累计"""

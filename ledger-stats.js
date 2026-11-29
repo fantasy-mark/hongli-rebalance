@@ -9,7 +9,7 @@
  *   总资产     = 现金余额 + 持仓市值
  *   累计收益率 = (总资产 − 初始资金) / 初始资金
  *   持仓成本   = Σ(各资产 持仓数量 × 持仓均价)（含费用）
- *   持仓收益率 = 持仓市值 / 持仓成本（浮动盈亏）
+ *   持仓收益率 = 持仓市值 / 持仓成本 − 1（浮动盈亏率）
  *   已实现盈利 = 止盈卖出的盈利累计（卖出收入 − 对应成本 − 费用）
  *
  * 同一函数同时被页面与 scripts/verify_ledger_stats.js 使用，
@@ -120,8 +120,10 @@
 
     // 持仓成本 = 当前仍持有部分的总成本
     const positionCost = positions.reduce((sum, p) => sum + (p.cost || 0), 0);
-    // 持仓收益率 = 持仓市值 / 持仓成本（浮动盈亏）
-    const positionReturn = positionCost > 0 ? marketValue / positionCost : 0;
+    // 持仓收益率 = 持仓市值 / 持仓成本 − 1（浮动盈亏率）
+    const positionReturn = positionCost > 0
+      ? (marketValue - positionCost) / positionCost
+      : 0;
 
     return {
       pool,
