@@ -459,8 +459,9 @@ function renderHoldings() {
 
   const gridStats = LedgerStats.computePoolStats(
     'grid', gridTrades, prices, initialCapitalOf('grid'));
+  // 网格卡片展示：持仓市值 / 持仓收益率 / 累计盈利 / 成交笔数
   document.getElementById('grid-stats').innerHTML =
-    statBlock(gridStats, poolStatPairs(gridStats, '网格预算'));
+    statBlock(gridStats, gridStatPairs(gridStats));
   // 网格表的最后一列是止盈价（建仓价 + 步长），与再平衡表的权重列不同
   document.getElementById('grid-assets').innerHTML =
     assetDetailTable(gridStats, { isGrid: true, gridMeta: gridOpenMeta(gridTrades) });
@@ -500,6 +501,23 @@ function poolStatPairs(stats, capitalLabel) {  return [
     ['持仓市值', money(stats.market_value)],
     ['总资产', money(stats.total_value)],
     ['累计收益', pct(stats.total_return)],
+    ['成交笔数', stats.trade_count],
+  ];
+}
+
+/* 网格组合的展示项（与再平衡独立）
+ *
+ * 网格池是“虚拟预算池”，预算/现金/总资产对网格策略没有意义
+ * （网格赚的是价差，不是预算利差），因此不展示；
+ * 展示网格真正关心���两项：
+ * - 持仓收益率 = 当前总持仓市值 / 当前总持仓成本（浮动盈亏）
+ * - 累计盈利   = 已止盈资产盈利累计（已落袋的部分）
+ */
+function gridStatPairs(stats) {
+  return [
+    ['持仓市值', money(stats.market_value)],
+    ['持仓收益率', pct(stats.position_return)],
+    ['累计盈利', money(stats.realized_profit, 2)],
     ['成交笔数', stats.trade_count],
   ];
 }

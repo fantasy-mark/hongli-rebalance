@@ -100,6 +100,9 @@ def main() -> int:
             ("持仓市值", py.market_value, js["market_value"]),
             ("总资产", py.total_value, js["total_value"]),
             ("累计收益率", py.total_return, js["total_return"]),
+            ("持仓成本", py.position_cost, js["position_cost"]),
+            ("持仓收益率", py.position_return, js["position_return"]),
+            ("累计盈利", py.realized_profit, js["realized_profit"]),
         ]
         for label, py_value, js_value in checks:
             py_float = float(py_value)

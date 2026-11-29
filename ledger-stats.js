@@ -8,6 +8,9 @@
  *   持仓市值   = Σ(各资产 数量 × 最新价)
  *   总资产     = 现金余额 + 持仓市值
  *   累计收益率 = (总资产 − 初始资金) / 初始资金
+ *   持仓成本   = Σ(各资产 持仓数量 × 持仓均价)（含费用）
+ *   持仓收益率 = 持仓市值 / 持仓成本（浮动盈亏）
+ *   已实现盈利 = 止盈卖出的盈利累计（卖出收入 − 对应成本 − 费用）
  *
  * 同一函数同时被页面与 scripts/verify_ledger_stats.js 使用，
  * 保证前端显示与后端算出的数字一致。
@@ -51,6 +54,7 @@
     let cash = capital;
     let buyCount = 0;
     let sellCount = 0;
+    let realizedProfit = 0;   // 止盈卖出的盈利累计
     const shares = {};
     const cost = {};
 
@@ -78,6 +82,10 @@
         shares[code] = before - Number(t.shares || 0);
         cost[code] = (cost[code] || 0) - released;
         sellCount += 1;
+        // 止盈卖出：把本笔释放的盈亏计入已实现盈利
+        if (t.action === 'take_profit') {
+          realizedProfit += amount - fee - released;
+        }
       }
     });
 
@@ -110,6 +118,11 @@
     const totalValue = cash + marketValue;
     const totalReturn = capital > 0 ? (totalValue - capital) / capital : 0;
 
+    // 持仓成本 = 当前仍持有部分的总成本
+    const positionCost = positions.reduce((sum, p) => sum + (p.cost || 0), 0);
+    // 持仓收益率 = 持仓市值 / 持仓成本（浮动盈亏）
+    const positionReturn = positionCost > 0 ? marketValue / positionCost : 0;
+
     return {
       pool,
       initial_capital: capital,
@@ -117,6 +130,9 @@
       market_value: marketValue,
       total_value: totalValue,
       total_return: totalReturn,
+      position_cost: positionCost,
+      position_return: positionReturn,
+      realized_profit: realizedProfit,
       positions,
       buy_count: buyCount,
       sell_count: sellCount,

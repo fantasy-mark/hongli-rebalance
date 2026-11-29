@@ -141,9 +141,16 @@ const expected = sandbox.__app.LedgerStats.computePoolStats(
 const money0 = (v) => '¥' + Number(v).toLocaleString('zh-CN', { maximumFractionDigits: 0 });
 const pct0 = (v) => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(2)}%`;
 
-// 初始资金是总金额
+// 初始资金是总金额（只对再平衡组合展示）
 check('再平衡组合初始资金 = ¥200,000', reb['初始资金'] === '¥200,000', reb['初始资金']);
-check('网格预算 = ¥200,000', grid['网格预算'] === '¥200,000', grid['网格预算']);
+
+// 网格卡片只展示网格相关指标（预算/现金/总资产都不展示）
+check('网格不显示网格预算', grid['网格预算'] === undefined, grid['网格预算']);
+check('网格不显示现金余额', grid['现金余额'] === undefined, grid['现金余额']);
+check('网格不显示总资产', grid['总资产'] === undefined, grid['总资产']);
+check('网格显示持仓市值', grid['持仓市值'] !== undefined, grid['持仓市值']);
+check('网格显示持仓收益率', grid['持仓收益率'] !== undefined, grid['持仓收益率']);
+check('网格显示累计盈利', grid['累计盈利'] !== undefined, grid['累计盈利']);
 
 // 现金是剩余的钱
 check('现金余额 = 剩余的钱', reb['现金余额'] === money0(expected.cash),
@@ -175,6 +182,20 @@ assetRows.slice(1).forEach((row) => {
   console.log('   ', cells.join(' | '));
 });
 check('资产明细表有 4 行', assetRows.length - 1 === 4, `${assetRows.length - 1} 行`);
+
+// 网格统计数值：持仓收益率 = 市值 / 成本；累计盈利 = 已止盈盈利
+const gridExpected = app.LedgerStats.computePoolStats(
+  'grid', app.state.trades.filter(t => t.strategy === 'grid'),
+  app.state.rawPrices || prices, app.initialCapitalOf('grid'));
+check('网格持仓市值与账本一致',
+  grid['持仓市值'] === money0(gridExpected.market_value),
+  `${grid['持仓市值']} (期望 ${money0(gridExpected.market_value)})`);
+check('网格持仓收益率 = 市值 / 持仓成本',
+  grid['持仓收益率'] === pct0(gridExpected.position_return),
+  `${grid['持仓收益率']} (期望 ${pct0(gridExpected.position_return)})`);
+check('网格累计盈利 = 已止盈盈利累计',
+  grid['累计盈利'] === '¥' + Number(gridExpected.realized_profit).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+  `${grid['累计盈利']} (期望 ${gridExpected.realized_profit})`);
 
 // 权重之和 = 100%
 const weights = (rebAssetsHtml.match(/>([\d.]+)%<\/td>/g) || [])

@@ -12,6 +12,9 @@
 | 持仓市值 | Σ(各资产 数量 × 最新价) |
 | 总资产 | 现金余额 + 持仓市值 |
 | 累计收益率 | (总资产 − 初始资金) / 初始资金 |
+| 持仓成本 | Σ(各资产 持仓数量 × 持仓均价)（含费用） |
+| 持仓收益率 | 持仓市值 / 持仓成本（浮动盈亏） |
+| 已实现盈利 | 止盈卖出的盈利累计（卖出收入 − 对应成本 − 费用） |
 
 建仓 / 加仓不得让现金余额变负：超出总金额即拒绝（见 `TradeLedger.validate`）。
 """
@@ -63,6 +66,12 @@ class PoolStats:
     buy_count: int = 0
     sell_count: int = 0
     trade_count: int = 0
+    # 总持仓成本（当前还持有部分的成本，含费用）
+    position_cost: Decimal = Decimal("0")
+    # 持仓收益率 = 持仓市值 / 持仓成本
+    position_return: Decimal = Decimal("0")
+    # 已止盈盈利累计（止盈卖出的盈利）
+    realized_profit: Decimal = Decimal("0")
 
     def to_dict(self) -> Dict[str, object]:
         return {
@@ -73,6 +82,9 @@ class PoolStats:
             "market_value": float(self.market_value),
             "total_value": float(self.total_value),
             "total_return": float(self.total_return),
+            "position_cost": float(self.position_cost),
+            "position_return": float(self.position_return),
+            "realized_profit": float(self.realized_profit),
             "buy_count": self.buy_count,
             "sell_count": self.sell_count,
             "trade_count": self.trade_count,
@@ -123,6 +135,8 @@ def compute_pool_stats(
     cost: Dict[str, Decimal] = {}
     buy_count = 0
     sell_count = 0
+    # 止盈卖出的盈利累计
+    realized_profit = Decimal("0")
 
     for trade in ordered:
         code = trade.asset_code or ""
@@ -155,6 +169,9 @@ def compute_pool_stats(
             shares[code] = before - trade.shares
             cost[code] = cost.get(code, Decimal("0")) - released
             sell_count += 1
+            # 止盈卖出：把本笔释放的盈亏计入已实现盈利
+            if trade.action == "take_profit":
+                realized_profit += trade.gross_amount - trade.fee - released
 
     # 持仓市值（用最新价）
     position_list: List[PositionView] = []
@@ -192,6 +209,13 @@ def compute_pool_stats(
     total_value = cash + market_value
     total_return = (total_value - capital) / capital if capital > 0 else Decimal("0")
 
+    # 持仓成本 = 当前仍持有部分的总成本
+    position_cost = sum((p.cost for p in position_list), Decimal("0"))
+    # 持仓收益率 = 持仓市值 / 持仓成本（浮动盈亏）
+    position_return = (
+        market_value / position_cost if position_cost > 0 else Decimal("0")
+    )
+
     return PoolStats(
         pool=pool,
         initial_capital=capital,
@@ -203,6 +227,9 @@ def compute_pool_stats(
         buy_count=buy_count,
         sell_count=sell_count,
         trade_count=len(ordered),
+        position_cost=position_cost,
+        position_return=position_return,
+        realized_profit=realized_profit,
     )
 
 
