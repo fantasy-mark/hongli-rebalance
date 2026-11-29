@@ -461,8 +461,9 @@ function renderHoldings() {
     'grid', gridTrades, prices, initialCapitalOf('grid'));
   document.getElementById('grid-stats').innerHTML =
     statBlock(gridStats, poolStatPairs(gridStats, '网格预算'));
+  // 网格表的最后一列是止盈价（建仓价 + 步长），与再平衡表的权重列不同
   document.getElementById('grid-assets').innerHTML =
-    assetDetailTable(gridStats);
+    assetDetailTable(gridStats, { isGrid: true, gridMeta: gridOpenMeta(gridTrades) });
 
   // 持仓更新后重新验证交易类型选项
   if (window.updateActionOptions) {
@@ -503,13 +504,24 @@ function poolStatPairs(stats, capitalLabel) {  return [
   ];
 }
 
-/* 各资产最新市值 + 占最新总市值的权重 */
-function assetDetailTable(stats) {
+/* 各资产最新市值 + 权重（再平衡）/ 止盈价（网格）
+ *
+ * 网格组合的最后一列是**止盈价**（建仓价 + 步长）：
+ * 对应网格引擎的规则「止盈价 = 该轮首笔买入价 + 步长 × take_profit_ratio」，
+ * take_profit_ratio = 1，所以就是 建仓价 + 步长。
+ */
+function assetDetailTable(stats, options = {}) {
+  const isGrid = options.isGrid === true;
+  const gridMeta = options.gridMeta || {};
+
   if (!stats.positions.length) {
     return '<p class="empty-note">暂无持仓</p>';
   }
   const rows = stats.positions.map((p) => {
     const date = priceDateOf(p.code);
+    const lastCell = isGrid
+      ? gridTakeProfitCell(p.code, gridMeta)
+      : `<td class="num">${plainPct(p.weight)}</td>`;
     return `
     <tr>
       <td>
@@ -519,9 +531,13 @@ function assetDetailTable(stats) {
       <td class="num">${shares(p.shares)}</td>
       <td class="num">${Number(p.price).toFixed(4)}${date ? `<br><span class="muted" style="font-size:0.85em">(${esc(date)})</span>` : ''}</td>
       <td class="num">${money(p.market_value, 2)}</td>
-      <td class="num">${plainPct(p.weight)}</td>
+      ${lastCell}
     </tr>`;
   }).join('');
+
+  const lastHeader = isGrid
+    ? '<th class="num">止盈价</th>'
+    : '<th class="num">占总市值</th>';
 
   return `
     <table class="asset-table">
@@ -531,11 +547,38 @@ function assetDetailTable(stats) {
           <th class="num">数量</th>
           <th class="num">最新价</th>
           <th class="num">最新市值</th>
-          <th class="num">占总市值</th>
+          ${lastHeader}
         </tr>
       </thead>
       <tbody>${rows}</tbody>
     </table>`;
+}
+
+/* 网格止盈价单元格：建仓价 + 步长
+ *
+ * - 建仓价：该资产在网格池的**首笔建仓**成交价
+ * - 步长：建仓时算出的 2ATR（记在流水的 step 字段）
+ */
+function gridTakeProfitCell(code, gridMeta) {
+  const meta = gridMeta[code];
+  if (!meta || !meta.openPrice || !meta.step) {
+    return '<td class="num muted">—</td>';
+  }
+  const takeProfit = meta.openPrice + meta.step;
+  const pctOfPrice = (meta.step / meta.openPrice * 100).toFixed(2);
+  return `<td class="num">${Number(takeProfit).toFixed(4)}<br><span class="muted" style="font-size:0.85em">(建仓 ${Number(meta.openPrice).toFixed(4)} + 步长 ${pctOfPrice}%)</span></td>`;
+}
+
+/* 网格各资产的建仓价与步长（取该资产的首笔建仓） */
+function gridOpenMeta(trades) {
+  const meta = {};
+  for (const t of trades) {
+    if (!t.asset_code) continue;
+    if (t.action === 'open' && !meta[t.asset_code]) {
+      meta[t.asset_code] = { openPrice: Number(t.price), step: t.step };
+    }
+  }
+  return meta;
 }
 
 /* 各池初始资金（总金额）

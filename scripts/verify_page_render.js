@@ -183,6 +183,42 @@ const weightSum = weights.reduce((a, b) => a + b, 0);
 // 显示保留 2 位小数，4 行最多累积 0.02% 的显示误差
 check('权重之和 = 100%', Math.abs(weightSum - 100) < 0.05, weightSum.toFixed(4) + '%');
 
+// 网格资产明细表：最后一列是止盈价（建仓价 + 步长），不是权重
+console.log('\n[网格资产明细表]');
+const gridAssetsHtml = elements['grid-assets'].innerHTML;
+const gridRows = gridAssetsHtml.match(/<tr>[\s\S]*?<\/tr>/g) || [];
+gridRows.slice(1).forEach((row) => {
+  const cells = (row.match(/<td[^>]*>([\s\S]*?)<\/td>/g) || [])
+    .map((c) => c.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+  console.log('   ', cells.join(' | '));
+});
+check('网格表头是「止盈价」', gridAssetsHtml.includes('>止盈价<'), '');
+check('网格表头没有「占总市值」', !gridAssetsHtml.includes('占总市值'), '');
+
+// 止盈价 = 建仓价 + 步长（与网格引擎 take_profit_ratio=1 同口径）
+const gridTrades = app.state.trades.filter(t => t.strategy === 'grid');
+const openMeta = {};
+for (const t of gridTrades) {
+  if (t.action === 'open' && !openMeta[t.asset_code]) {
+    openMeta[t.asset_code] = { openPrice: Number(t.price), step: t.step };
+  }
+}
+let takeProfitOk = true;
+for (const row of gridRows.slice(1)) {
+  const cells = (row.match(/<td[^>]*>([\s\S]*?)<\/td>/g) || [])
+    .map((c) => c.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+  const code = (cells[0].match(/\((\d{6})\)/) || [])[1];
+  const shown = parseFloat(cells[4]);
+  const meta = openMeta[code];
+  if (!meta || !meta.step) continue;
+  const expectedTp = meta.openPrice + meta.step;
+  if (Math.abs(shown - expectedTp) > 0.0001) {
+    takeProfitOk = false;
+    console.log(`    !! ${code}: 止盈价显示 ${shown}，期望 ${expectedTp}`);
+  }
+}
+check('止盈价 = 建仓价 + 步长', takeProfitOk, '');
+
 console.log('\n' + '='.repeat(64));
 if (failures.length) {
   console.log('渲染校验失败：');
