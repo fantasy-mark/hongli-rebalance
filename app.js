@@ -150,6 +150,8 @@ function normalizeLedgerTrades(rawTrades) {
       // 成交金额：账本 JSON 对证券流水只存 数量/价格，金额现场推导
       amount: LedgerStats.tradeAmount(t),
       fee: t.fee || 0,
+      // 步长（网格策略专用）：建仓时的网格间距 = 2ATR
+      step: t.step !== undefined && t.step !== null ? Number(t.step) : null,
       note: t.note || '',
       position_shares: positionShares,
       position_value: positionShares * (t.price || 0),
