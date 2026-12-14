@@ -12126,8 +12126,8 @@
   },
   {
     "date": "2026-12-14",
-    "total": 167018.0,
-    "etf_value": 166689.6,
+    "total": 167128.5,
+    "etf_value": 166800.1,
     "cash_rebalance": 328.4,
     "cash_grid": 15000.0,
     "cash_total": 328.4,
@@ -12136,9 +12136,9 @@
         "name": "红利ETF易方达",
         "code": "515180",
         "shares": 32000.0,
-        "price": 1.387,
+        "price": 1.389,
         "date": "2026-12-14",
-        "value": 44384.0,
+        "value": 44448.0,
         "merged_shares": 0.0,
         "total_shares": 32000.0,
         "merged_value": 0.0
@@ -12147,9 +12147,9 @@
         "name": "黄金ETF博时",
         "code": "159937",
         "shares": 5200.0,
-        "price": 7.55,
+        "price": 7.556,
         "date": "2026-12-14",
-        "value": 39260.0,
+        "value": 39291.2,
         "merged_shares": 0.0,
         "total_shares": 5200.0,
         "merged_value": 0.0
@@ -12158,9 +12158,9 @@
         "name": "可转债ETF博时",
         "code": "511380",
         "shares": 3500.0,
-        "price": 11.98,
+        "price": 11.989,
         "date": "2026-12-14",
-        "value": 41930.0,
+        "value": 41961.5,
         "merged_shares": 0.0,
         "total_shares": 3500.0,
         "merged_value": 0.0
@@ -12169,16 +12169,16 @@
         "name": "纳斯达克ETF华夏",
         "code": "513300",
         "shares": 16200.0,
-        "price": 2.538,
+        "price": 2.537,
         "date": "2026-12-14",
-        "value": 41115.6,
+        "value": 41099.4,
         "premium": {
           "code": "513300",
-          "price": 2.538,
+          "price": 2.537,
           "iopv": 2.1557,
           "nav_date": "2026-12-10",
-          "premium_pct": 17.73,
-          "quote_time": "2026-12-14 11:48:10",
+          "premium_pct": 17.69,
+          "quote_time": "2026-12-14 15:47:43",
           "source": "tencent+fund.eastmoney"
         },
         "merged_shares": 0.0,
@@ -12187,10 +12187,10 @@
       }
     ],
     "weights": [
-      0.2657,
+      0.266,
       0.2351,
       0.2511,
-      0.2462
+      0.2459
     ],
     "target_w": 0.25,
     "threshold_pp": 3.0,
@@ -12200,7 +12200,7 @@
       {
         "name": "红利ETF易方达",
         "price": 1.37,
-        "layer_yuan": 10268.51,
+        "layer_yuan": 10274.03,
         "signal": null,
         "in_cycle": false,
         "num_buys": 0,
@@ -12224,7 +12224,7 @@
       {
         "name": "黄金ETF博时",
         "price": 7.54,
-        "layer_yuan": 10268.51,
+        "layer_yuan": 10274.03,
         "signal": null,
         "in_cycle": false,
         "num_buys": 0,
@@ -12248,7 +12248,7 @@
       {
         "name": "可转债ETF博时",
         "price": 11.97,
-        "layer_yuan": 10268.51,
+        "layer_yuan": 10274.03,
         "signal": null,
         "in_cycle": false,
         "num_buys": 0,
@@ -12271,8 +12271,8 @@
       },
       {
         "name": "纳斯达克ETF华夏",
-        "price": 2.522,
-        "layer_yuan": 10268.51,
+        "price": 2.521,
+        "layer_yuan": 10274.03,
         "signal": null,
         "in_cycle": false,
         "num_buys": 0,
@@ -12282,16 +12282,16 @@
         "return_pct": 0.0,
         "merged_shares": 0.0,
         "merged_value": 0.0,
-        "trigger_pct": 4.43,
+        "trigger_pct": 4.39,
         "trigger_kind": "open",
         "trigger_price": 2.415,
-        "dist_open_pct": 4.43,
+        "dist_open_pct": 4.39,
         "dist_add_pct": null,
         "dist_tp_pct": null,
-        "suggest_price": 2.522,
+        "suggest_price": 2.521,
         "suggest_shares": 0.0,
         "suggest_amount": 0.0,
-        "intraday_low": 2.522
+        "intraday_low": 2.521
       }
     ],
     "grid_state": {
