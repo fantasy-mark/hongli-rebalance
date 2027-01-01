@@ -14923,5 +14923,201 @@
     "merged_shares_total": 0.0,
     "merged_value_total": 0.0,
     "qdii_premiums": []
+  },
+  {
+    "date": "2027-01-01",
+    "total": 167107.1,
+    "etf_value": 166778.7,
+    "cash_rebalance": 328.4,
+    "cash_grid": 15000.0,
+    "cash_total": 328.4,
+    "positions": [
+      {
+        "name": "红利ETF易方达",
+        "code": "515180",
+        "shares": 32000.0,
+        "price": 1.401,
+        "date": "2027-01-01",
+        "value": 44832.0,
+        "merged_shares": 0.0,
+        "total_shares": 32000.0,
+        "merged_value": 0.0
+      },
+      {
+        "name": "黄金ETF博时",
+        "code": "159937",
+        "shares": 5200.0,
+        "price": 7.282,
+        "date": "2027-01-01",
+        "value": 37866.4,
+        "merged_shares": 0.0,
+        "total_shares": 5200.0,
+        "merged_value": 0.0
+      },
+      {
+        "name": "可转债ETF博时",
+        "code": "511380",
+        "shares": 3500.0,
+        "price": 11.623,
+        "date": "2027-01-01",
+        "value": 40680.5,
+        "merged_shares": 0.0,
+        "total_shares": 3500.0,
+        "merged_value": 0.0
+      },
+      {
+        "name": "纳斯达克ETF华夏",
+        "code": "513300",
+        "shares": 16200.0,
+        "price": 2.679,
+        "date": "2027-01-01",
+        "value": 43399.8,
+        "premium": {
+          "code": "513300",
+          "price": 2.679,
+          "iopv": 2.2833,
+          "nav_date": "2026-12-30",
+          "premium_pct": 17.33,
+          "quote_time": "2026-12-31 16:14:41",
+          "source": "tencent+fund.eastmoney"
+        },
+        "merged_shares": 0.0,
+        "total_shares": 16200.0,
+        "merged_value": 0.0
+      }
+    ],
+    "weights": [
+      0.2683,
+      0.2266,
+      0.2434,
+      0.2597
+    ],
+    "target_w": 0.25,
+    "threshold_pp": 3.0,
+    "triggered": false,
+    "plan": [],
+    "grid_signals": [
+      {
+        "name": "红利ETF易方达",
+        "price": 1.401,
+        "layer_yuan": 10272.96,
+        "signal": null,
+        "in_cycle": false,
+        "num_buys": 0,
+        "avg_cost": 0.0,
+        "current_value": 0.0,
+        "unrealized_pnl": 0.0,
+        "return_pct": 0.0,
+        "merged_shares": 0.0,
+        "merged_value": 0.0,
+        "trigger_pct": 6.54,
+        "trigger_kind": "open",
+        "trigger_price": 1.315,
+        "dist_open_pct": 6.54,
+        "dist_add_pct": null,
+        "dist_tp_pct": null,
+        "suggest_price": 1.401,
+        "suggest_shares": 0.0,
+        "suggest_amount": 0.0
+      },
+      {
+        "name": "黄金ETF博时",
+        "price": 7.282,
+        "layer_yuan": 10272.96,
+        "signal": null,
+        "in_cycle": false,
+        "num_buys": 0,
+        "avg_cost": 0.0,
+        "current_value": 0.0,
+        "unrealized_pnl": 0.0,
+        "return_pct": 0.0,
+        "merged_shares": 0.0,
+        "merged_value": 0.0,
+        "trigger_pct": 1.7,
+        "trigger_kind": "open",
+        "trigger_price": 7.16,
+        "dist_open_pct": 1.7,
+        "dist_add_pct": null,
+        "dist_tp_pct": null,
+        "suggest_price": 7.282,
+        "suggest_shares": 0.0,
+        "suggest_amount": 0.0
+      },
+      {
+        "name": "可转债ETF博时",
+        "price": 11.623,
+        "layer_yuan": 10272.96,
+        "signal": null,
+        "in_cycle": false,
+        "num_buys": 0,
+        "avg_cost": 0.0,
+        "current_value": 0.0,
+        "unrealized_pnl": 0.0,
+        "return_pct": 0.0,
+        "merged_shares": 0.0,
+        "merged_value": 0.0,
+        "trigger_pct": 3.04,
+        "trigger_kind": "open",
+        "trigger_price": 11.28,
+        "dist_open_pct": 3.04,
+        "dist_add_pct": null,
+        "dist_tp_pct": null,
+        "suggest_price": 11.623,
+        "suggest_shares": 0.0,
+        "suggest_amount": 0.0
+      },
+      {
+        "name": "纳斯达克ETF华夏",
+        "price": 2.679,
+        "layer_yuan": 10272.96,
+        "signal": null,
+        "in_cycle": false,
+        "num_buys": 0,
+        "avg_cost": 0.0,
+        "current_value": 0.0,
+        "unrealized_pnl": 0.0,
+        "return_pct": 0.0,
+        "merged_shares": 0.0,
+        "merged_value": 0.0,
+        "trigger_pct": 10.93,
+        "trigger_kind": "open",
+        "trigger_price": 2.415,
+        "dist_open_pct": 10.93,
+        "dist_add_pct": null,
+        "dist_tp_pct": null,
+        "suggest_price": 2.679,
+        "suggest_shares": 0.0,
+        "suggest_amount": 0.0
+      }
+    ],
+    "grid_state": {
+      "红利ETF易方达": {
+        "in_cycle": false,
+        "entries": [],
+        "cum_realized": 0.0,
+        "merged_shares": 0.0
+      },
+      "黄金ETF博时": {
+        "in_cycle": false,
+        "entries": [],
+        "cum_realized": 0.0,
+        "merged_shares": 0.0
+      },
+      "可转债ETF博时": {
+        "in_cycle": false,
+        "entries": [],
+        "cum_realized": 0.0,
+        "merged_shares": 0.0
+      },
+      "纳斯达克ETF华夏": {
+        "in_cycle": false,
+        "entries": [],
+        "cum_realized": 0.0,
+        "merged_shares": 0.0
+      }
+    },
+    "merged_shares_total": 0.0,
+    "merged_value_total": 0.0,
+    "qdii_premiums": []
   }
 ]
